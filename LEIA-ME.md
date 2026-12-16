@@ -1,0 +1,576 @@
+# Baixador
+
+Baixe vídeos e músicas do **YouTube**, do **YouTube Music** e playlists do **Spotify**, use
+**ferramentas de PDF**, **converta arquivos** e **veja** PSD, SVG, PDF e outros sem abrir
+nenhum programa pesado. Tudo num app só, com as seções numa barra lateral.
+
+## O que ele faz
+
+O app abre no **Início**. No alto há um **céu que muda com a hora do dia** (manhã, tarde, fim de
+tarde e noite, com sol ou lua no lugar certo). Logo abaixo: cole um link e clique em **Baixar**, escolha
+uma das **categorias**, veja suas **favoritas**, as **mais usadas por você**, os **baixados
+recentemente** (com Abrir, Abrir pasta e No celular) e se o celular está conectado. Arrastar arquivos
+para o Início manda PDFs para o PDF e o resto para Converter. **Início**, no alto da barra lateral,
+volta para cá.
+
+**Previsão do tempo (opcional):** em Configurações → Geral → **Previsão do tempo no Início**, escreva
+sua cidade e clique em Salvar. O céu passa a mostrar nuvens ou chuva de verdade, a temperatura e os
+próximos 3 dias. Só o nome da cidade é enviado ao serviço gratuito Open-Meteo (sem conta, sem
+cadastro); deixe vazio para desligar.
+
+**Procurar (Ctrl+K):** a caixa no alto da barra lateral acha qualquer ferramenta: digite "tirar
+fundo", "juntar pdf", "mp3", "abnt"… e aperte Enter.
+
+**Favoritas:** com uma ferramenta aberta, clique na **estrela ☆** no canto de cima à direita. As
+favoritas aparecem no topo da barra lateral e no Início.
+
+**Arrastar arquivos:** solte arquivos em qualquer tela. Se uma ferramenta estiver aberta, eles vão
+para ela; senão o app pergunta o que fazer (tirar o fundo, juntar, comprimir, converter, abrir nas
+ferramentas de texto, mandar para o celular…).
+
+**Tour:** na primeira vez aparece um tour rápido; para ver de novo: Configurações → Geral → **Ver o tour**.
+
+A setinha **Voltar**, no canto de cima à esquerda (ou **Alt + ←**, ou o botão "voltar" do mouse),
+volta para a tela anterior, como num navegador.
+
+A janela pode ficar pequena: os botões descem para baixo do nome em vez de sumir, e abaixo de uns
+560 pixels de largura a barra lateral vai para o alto.
+
+A barra lateral é curta e fixa: **Início**, **Favoritas**, as **Categorias** e, no rodapé,
+**Configurações** e **Atualizar**. Clicar numa categoria abre uma página com todas as ferramentas dela
+em cartões, separados por seção, com **filtros** no alto para ver só uma seção:
+
+- **Vídeo e imagem:** Baixar (vídeos e músicas, cortar um trecho), Vídeo (formato para redes,
+  legendar, GIF) e Imagem (tirar o fundo, aumentar, diminuir).
+- **Arquivos:** Converter e mandar (converter, mandar para o celular), Comprimir e QR Code e as
+  ferramentas de PDF (organizar páginas, transformar, escrever no PDF, senha).
+- **Texto:** revisar texto (corrigir, parafrasear, resumir, contar, maiúsculas, limpar, comparar) e
+  trabalhos e documentos (referência ABNT, salvar em Word/PDF, transcrever áudio).
+- **Design:** Design gráfico, Ambientes e SketchUp e CAD (DWG/DXF).
+
+Dentro de uma ferramenta, o **caminho** no alto (ex.: Vídeo e imagem › Imagem › Tirar o fundo) mostra
+onde você está: clique numa parte dele para voltar. As **abas** logo abaixo levam às ferramentas
+vizinhas da mesma seção. Os cartões sobem um pouco ao passar o mouse e "abrem" para a ferramenta com
+uma animação curta (se o Windows estiver com "mostrar animações" desligado, elas não aparecem).
+
+**Configurações**, no rodapé da barra lateral (ou Ctrl + vírgula), abre:
+**Geral** (**Salvar em**, a pasta dos downloads, **cor de destaque** (padrão, azul, verde, roxo,
+laranja ou rosa), **previsão do tempo no Início**, **avisar quando terminar** (aviso no canto da tela e ícone piscando na barra de
+tarefas quando algo termina com o app minimizado, com botão **Testar**), tema, tamanho do texto, Spotify,
+botão direito do Windows e ajuda) e **Histórico**. **Atualizar** fica embaixo da barra lateral; uma bolinha
+vermelha avisa que tem versão nova.
+
+A caixa de links e o **formato** (Vídeo/Música e qualidade) aparecem tanto em **Vídeos e músicas**
+quanto em **Cortar um trecho**.
+
+O visual é em **blocos**: em tela larga, o conteúdo fica à esquerda e o cartão **Como baixar**
+(ou as opções da ferramenta, com o botão principal) fica fixo à direita, usando a tela toda.
+
+
+- **YouTube / YouTube Music:** vídeo ou playlist inteira.
+  - **Vídeo:** MP4 (melhor, 4K, 1440p, 1080p, 720p, 480p, 360p), WEBM, MKV e **GIF animado**
+    (sem som)
+  - **Música:** MP3 320/192/128 kbps, M4A, OPUS, FLAC, WAV
+- **X / Twitter:** cole o link do post (x.com ou twitter.com) e baixe o vídeo ou o GIF em MP4.
+  Se o X não deixar o yt-dlp ver o vídeo sem login, o app acha o arquivo direto pelo FxTwitter
+  ou vxTwitter. Post com vários vídeos baixa todos; link terminando em `/video/2` baixa só aquele.
+- **Só um trecho:** em **Cortar um trecho**, cole o link e aparece a prévia do vídeo. A prévia toca
+  **só a parte escolhida, repetindo**: ao chegar no fim, recomeça do início do trecho. O botão
+  **Baixar** fica logo ao lado dos botões da prévia. Arraste as duas bolinhas
+  da barra (ou digite, ex.: `1:30` até `2:45`), use **Tocar o trecho** para conferir e
+  **Início aqui / Fim aqui** para marcar o ponto em que o vídeo está. Dá para digitar só os
+  números: `130` = 1:30, `1713` = 17:13.
+- **Baixar, trecho e formato juntos:** ao colar um link, a prévia aparece já em Vídeos e músicas. Em
+  **Formato da tela** escolha 9:16 (Reels, TikTok, Shorts), 16:9, 1:1 ou 4:5: a prévia mostra o
+  recorte em vermelho e o vídeo baixado já sai nesse formato (e no trecho escolhido, e em GIF se
+  quiser). **Ajustar…** abre a aba Formato, que baixa o vídeo da lista sozinha (só o trecho, se
+  houver) para mostrar a prévia completa: o que seguir, onde cortar e zoom valem também para os
+  próximos downloads. Na aba Formato, **colar um link já começa a baixar sozinho** e a prévia
+  aparece na hora, antes de terminar o download.
+- **Spotify:** cole o link de uma playlist ou de um álbum e ele **vira a lista de músicas na
+  hora** (com uma linha `# Nome da playlist` em cima, que vira o nome da pasta). O app e baixa cada música do **YouTube Music** (áudio oficial), com nome, artista e álbum
+  gravados no arquivo. Músicas que já estão na pasta são puladas.
+- **Lista de nomes:** escreva `Artista - Música`, uma por linha, ou importe um **CSV/TXT**
+  pelo botão **Importar lista**. Funciona com CSVs do Exportify, TuneMyMusic e outros.
+
+## Sites dentro do app
+
+Quando algo só pode ser baixado no site (mockups, texturas do Unblast, sites de blocos de CAD,
+Exportify…), ele abre numa **janela do próprio Baixador**, não no navegador. Links que abririam uma
+nova guia ficam nessa mesma janela, e ela tem um botão **← Voltar** no canto de baixo (ou Alt + ←).
+Ao baixar algo lá, o Windows pergunta **onde salvar** (com "Perguntar onde salvar" desligado, vai
+direto para Downloads\Baixados de sites). Um quadro no canto do app mostra a barra de progresso e, no fim, **Abrir**, **Abrir pasta**
+e **No celular** (com "Mandar sozinho" ligado, vai para o celular sem clicar).
+
+## Fila, histórico e avisos
+
+- **Fila:** cada vídeo ou música aparece numa lista com miniatura, nome e barra de progresso.
+  Baixa até **3 ao mesmo tempo** (escolha em "Baixar ao mesmo tempo"). Dá para cancelar um item
+  só (×) ou usar **Tentar de novo** nos que deram erro. Os erros aparecem em português.
+- **Abrir pasta:** quando cada item termina, aparecem os botões **Abrir** (toca o arquivo) e
+  **Abrir pasta** (abre o Explorador com o arquivo já selecionado).
+- **Pôr na fila:** enquanto baixa, cole mais links e aperte o botão. Eles entram na mesma fila.
+- **Histórico:** tudo o que você baixou, com busca, **Abrir**, **Abrir pasta** e **Baixar de
+  novo**. Tirar algo do histórico não apaga o arquivo.
+- **Arrastar e soltar:** arraste arquivos para a janela. PDFs vão para **PDF**, outros arquivos
+  para **Converter** (ou para a ferramenta que estiver aberta) e listas `.txt`/`.csv` para
+  **Vídeos e músicas**. Também dá para arrastar um link do navegador.
+- **Aviso do Windows:** se o app estiver minimizado ou atrás de outra janela quando um download,
+  uma conversão ou uma tarefa de PDF terminar, aparece um aviso no canto da tela.
+
+## PDF
+
+Na seção **PDF**, as ferramentas ficam em abas em cima: **Reorganizar**, Juntar, Dividir,
+Extrair, Remover, Girar, Comprimir, Imagens → PDF, PDF → Texto, **Assinar**, Numerar, Marca d'água,
+Pôr senha e Tirar senha.
+
+- **Assinar:** desenhe a assinatura com o mouse (ou o dedo, em tela de toque), em preto ou azul, ou
+  use **uma foto da assinatura no papel** (o app tira o fundo branco). Veja a página do PDF, arraste a
+  assinatura até o lugar certo e puxe o canto para mudar o tamanho. Dá para assinar só a página
+  mostrada, a última ou todas (rubrica), e pôr a data de hoje embaixo. A assinatura fica guardada
+  **só neste PC** para a próxima vez. Sai como `Contrato (assinado).pdf`. (É uma assinatura
+  desenhada, como no papel; não é certificado digital.)
+
+- **Reorganizar:** mostra todas as páginas em miniatura. Arraste para mudar a ordem, gire
+  (⟲ ⟳) ou tire (×) páginas. Adicione mais de um PDF para misturar as páginas deles.
+- **PDF → Word** e **PDF → Imagens** saíram daqui: agora ficam em **Converter** e no botão
+  direito.
+
+- **Sem limite** de tamanho ou de páginas. Tudo é feito no seu computador.
+- O original nunca é alterado: o resultado fica ao lado, ex.: `Contrato (comprimido).pdf`.
+- **PDF → Word mantendo a formatação** (em Converter ou no botão direito): se o seu PC tem o **Microsoft Word**, o app usa o
+  próprio Word para converter (fica quase igual ao PDF). Sem o Word, o app usa a conversão
+  própria dele, que mantém textos, negrito, tamanhos, cores, imagens e páginas, mas pode
+  mudar um pouco a posição das coisas.
+
+## Converter
+
+Na seção **Converter**, adicione arquivos de qualquer tipo (pode misturar) e escolha o
+formato de cada um. O app só mostra os formatos possíveis para cada arquivo.
+
+| Tipo | Vira |
+|---|---|
+| Imagens (JPG, PNG, WEBP, HEIC, PSD, TGA, BMP, GIF, TIFF, ICO) | PNG, JPG, WEBP, TIFF, BMP, GIF, ICO, PDF |
+| Músicas (MP3, M4A, WAV, FLAC, OGG, OPUS, WMA…) | MP3, M4A, FLAC, WAV, OGG, OPUS |
+| Vídeos (MP4, MKV, MOV, AVI, WEBM, WMV…) | MP4, MKV, MOV, WEBM, AVI, GIF, ou só o áudio |
+| Documentos, planilhas, apresentações | PDF, DOCX, ODT, RTF, XLSX, ODS, CSV, PPTX… |
+| E-books (EPUB, MOBI, FB2, XPS, CBZ) | PDF, imagens, texto |
+| SVG e AI (Illustrator) | PNG em alta resolução, JPG, PDF |
+
+Mantendo a qualidade:
+- **Vídeo e música:** quando o formato novo aceita o conteúdo como está, o app só troca a
+  "embalagem" (sem recomprimir): não perde nada e é instantâneo. Quando precisa recomprimir,
+  usa qualidade muito alta.
+- **Imagens:** mantém a resolução, as cores e os dados da foto. PNG, TIFF e WEBP sem perda;
+  JPG na qualidade máxima.
+- **Documentos do Office** precisam do **Microsoft Office** ou do **LibreOffice** (gratuito)
+  instalado, que fazem a conversão mantendo a formatação.
+- Converter não melhora um arquivo que já perdeu qualidade antes (ex.: MP3 → FLAC fica do
+  mesmo jeito, só maior).
+
+## Perguntar onde salvar
+
+Em Configurações → Geral, **Perguntar onde salvar** vem ligado: todo download (vídeos, músicas, fontes,
+fotos, ícones, texturas, blocos de CAD, arquivos de sites e textos) pergunta a pasta antes. A janela já
+abre na última pasta que você usou. Desligado, tudo vai para a pasta de **Salvar em**.
+
+## Ferramentas (vídeo, imagem, texto, comprimir)
+
+Ferramentas do dia a dia, todas feitas no seu computador (o original nunca é alterado):
+
+Ao entrar em **PDF** ou num grupo de ferramentas aparece um menu com cartões ("Ver todas as
+ferramentas" mostra todos os grupos); clique de novo no nome da aba
+(ou em "← Todas as ferramentas") para voltar a ele. O botão principal fica sempre visível no pé da tela.
+
+**Prévias:** Comprimir (fotos e vídeos), Diminuir imagens e Aumentar imagem mostram um *antes e
+depois* — arraste a linha branca para comparar; nas fotos, clique na imagem pequena para ver outro
+pedaço de perto. Nos vídeos, o app comprime um pedaço de 4 segundos e calcula o tamanho final.
+Formato do vídeo mostra o
+recorte andando; Imagens → PDF mostra as páginas.
+
+- **Comprimir arquivos:** deixa o arquivo mais leve **sem mudar o formato** — um .mp4 continua
+  .mp4, um .docx continua .docx. Serve para vídeos, músicas, imagens (JPG, PNG, WEBP, GIF,
+  TIFF, HEIC), PDF e arquivos do Word, Excel e PowerPoint (as fotos de dentro são diminuídas).
+  Três níveis (Pouco, Recomendado, Muito) e, para vídeos, um tamanho máximo em MB. Se algum
+  arquivo já estava compactado, o app avisa e não cria cópia inútil.
+- **Diminuir imagens:** reduz várias fotos de uma vez (tamanho máximo, formato e qualidade).
+- **Aumentar imagem:** aumenta 2 ou 4 vezes recriando os detalhes com IA (Real-ESRGAN), com um
+  modo para **Foto** e outro para **Desenho** (ilustração, anime, logo). A IA usa a placa de
+  vídeo (quase todas dos últimos anos servem, inclusive as integradas Intel/AMD); se não der,
+  o app faz no modo simples e avisa.
+- **Formato do vídeo** (também em **Vídeo para redes**, na parte Baixar da internet da barra lateral): aceita
+  arquivos do PC ou um **link** — cole o link (ou copie e abra a aba, que ele já aparece) e aperte
+  **Baixar e usar**; "Usar os links que estão em Baixar" baixa todos de uma vez. Deixa o vídeo em **9:16** (Reels, TikTok, Shorts), **16:9**, **1:1** ou
+  **4:5**, de três jeitos:
+  - **Seguir algo:** a "câmera" acompanha, com movimento suave. Você escolhe o quê:
+    *Automático* (rostos e o que se mexe), *Rostos*, *O que se mexe* ou *Eu escolho* — pause a
+    prévia no momento certo e desenhe uma caixa em volta do que quer seguir (uma pessoa, um
+    carro, um objeto): o app acompanha aquilo e, se perder de vista, procura de novo;
+  - **Corte parado:** arraste o retângulo vermelho na prévia para escolher onde cortar (ou use
+    as setas do teclado);
+  - **Sem cortar nada:** o vídeo inteiro no meio, com fundo desfocado.
+  - **Zoom (100% a 400%), como numa foto:** puxe os cantos do retângulo vermelho, ou gire a
+    rodinha (pinça no touchpad) em cima do ponto que quer aproximar. No corte parado, dá para
+    arrastar a imagem da direita para ajustar o enquadramento. Teclas + e − também funcionam.
+- **QR Code:** de um link, de um texto ou da senha do Wi-Fi. Sai em PNG (e SVG, se quiser), na
+  pasta Downloads.
+- **Legendar vídeo:** a IA ouve o vídeo (ou a música) e escreve a legenda sozinha, no idioma que
+  está sendo falado (ou traduz para o inglês). Dois estilos: **Reels** (palavras grandes, poucas por
+  vez, com a palavra falada em destaque na cor que você escolher) e **Clássico** (embaixo, em até 2
+  linhas). Sai o vídeo já legendado e/ou o arquivo **.srt** (para YouTube, Premiere, CapCut…). Aceita
+  arquivo do PC ou link. Três qualidades: Rápido (145 MB), Bom (485 MB) e Melhor (1,5 GB); o modelo
+  é baixado **só na primeira vez** e depois funciona sem internet.
+- **Tirar o fundo:** recorta a pessoa, o produto ou o bicho da foto com IA. Fundo transparente
+  (PNG), de uma cor, ou a própria foto desfocada; com prévia de antes e depois. O modelo (180 MB) é
+  baixado só na primeira vez.
+
+### Texto (para trabalhos e redações)
+
+O texto fica guardado mesmo se você trocar de ferramenta ou fechar o app.
+
+- **Parafrasear:** reescreve com outras palavras: troca conectivos (porém → contudo, além disso →
+  ademais) e palavras comuns de redação (usar → utilizar, problema → desafio), mantendo o gênero e o
+  plural. As trocas ficam em verde; clique numa palavra para escolher outra opção ou voltar à
+  original (as sublinhadas também têm sinônimos). Sem internet. **Sempre releia**: não é uma IA, é
+  uma lista de sinônimos, então pode escolher um sentido errado.
+- **Resumir texto:** escolhe as frases mais importantes (curto, médio ou longo; em parágrafo ou em
+  tópicos) e mostra as palavras-chave. Sem internet; ele não reescreve, só seleciona frases.
+- **Contar palavras:** palavras, caracteres (com e sem espaço), frases, parágrafos, tempo de leitura
+  e de fala, palavras que você mais repetiu e aviso de frases longas demais.
+- **Corrigir ortografia e gramática:** usa o LanguageTool (português, inglês, espanhol). Mostra cada
+  erro com a sugestão — um clique troca. **Atenção:** o texto vai para o serviço deles pela internet,
+  só quando você clica em Corrigir.
+- **Maiúsculas e minúsculas:** TUDO MAIÚSCULO, minúsculo, Cada Palavra, só o começo das frases ou
+  título. Selecione um pedaço para mudar só ele.
+- **Limpar texto copiado:** junta linhas quebradas (texto de PDF), palavras cortadas com hífen,
+  espaços e linhas vazias sobrando; tem **Desfazer**.
+- **Comparar dois textos:** mostra palavra por palavra o que saiu (vermelho) e o que entrou (verde).
+- **Trabalho ABNT pronto:** cole o texto do trabalho, preencha escola, curso, disciplina, autores,
+  título, professor, cidade e ano, e o app monta o **Word** com **capa**, **folha de rosto** (com o
+  texto da natureza do trabalho já escrito), **resumo**, **sumário**, títulos numerados (1, 1.1,
+  1.1.1), margens 3/2 cm, Times ou Arial 12, espaço 1,5, recuo de parágrafo, **número de página** no
+  canto de cima à direita (contando desde a folha de rosto e aparecendo a partir da Introdução),
+  **citações longas** (comece o parágrafo com `>`) e **referências** em ordem alfabética
+  (`**título**` vira negrito). Títulos: cada um numa linha (`1 Introdução`, `# Introdução`, em
+  MAIÚSCULAS, ou só "Introdução"/"Conclusão"/"Referências"); o app mostra os títulos que encontrou.
+  Com o Word no computador, ele já preenche as páginas do sumário e faz o **PDF** também; sem o Word,
+  ao abrir o arquivo clique em "Sim" para atualizar o sumário.
+- **Abrir arquivo** (nas ferramentas de texto): carrega um .docx, .txt, .pdf, .odt ou .rtf na caixa
+  de texto (ou arraste o arquivo para a tela).
+- **Referência ABNT:** monta a referência (NBR 6023) de livro, capítulo, artigo ou site.
+- **Salvar como Word/PDF:** Word, PDF (margens ABNT, fonte 12, espaço 1,5) ou .txt.
+- **Transcrever áudio para texto:** áudio ou vídeo (ou link) vira um Word/.txt com parágrafos,
+  com marcas de tempo se quiser. Funciona sem internet.
+
+## Mandar para o celular
+
+Manda arquivos do PC para o celular (e do celular para o PC) **pelo Wi-Fi de casa**, sem cabo,
+sem conta e sem internet.
+
+1. O celular precisa estar **no mesmo Wi-Fi** que o PC.
+2. Abra **Mandar para o celular** no app e aponte a **câmera** do celular para o QR Code.
+3. Toque no link e **deixe a página aberta** (dá para pôr na tela inicial). Ela fica com a bolinha
+   verde "Conectado ao PC".
+
+Sem câmera? No navegador do celular, digite o endereço curto que aparece no PC (só os números, por
+exemplo `192.168.0.10`) e depois o **código de 4 números**. Se o PC estiver em mais de uma rede
+(cabo + Wi-Fi, VPN…), escolha em **Endereço do PC na rede** o que o celular enxerga.
+
+Depois disso, tudo o que você mandar (botão **Escolher arquivos**, arrastar para a janela, ou o
+botão **No celular** que aparece ao lado de cada arquivo pronto) chega na página e é **baixado
+sozinho**. Ligando **Mandar sozinho tudo o que eu baixar ou criar**, cada vídeo, música, PDF,
+conversão, legenda ou foto sem fundo vai direto para o celular, sem clicar em nada (com essa opção
+ligada, a conexão já abre junto com o app). Na página do celular, **Escolher fotos ou arquivos**
+manda para o PC, na pasta Downloads\Do celular. Uma **barra de progresso** mostra cada envio, no PC e
+no celular.
+
+- Na primeira vez, o **Firewall do Windows** pode perguntar: marque **Redes privadas** e clique em
+  **Permitir**. Sem isso o celular não acha o PC.
+- O endereço tem um código secreto: só quem leu o QR ou digitou o código entra. Depois de 8 códigos
+  errados, a entrada trava por 5 minutos. **Gerar código novo** tira o acesso dos celulares que já
+  tinham entrado.
+- O app usa a porta 80 (por isso o endereço não tem `:número`). Se ela estiver ocupada, usa outra,
+  que aparece no endereço. Quem salvou o endereço antigo (com `:48650`) precisa ler o QR de novo.
+- Alguns celulares (principalmente iPhone) perguntam antes de salvar cada arquivo; se não baixar
+  sozinho, toque em **Salvar**.
+
+## Design (em teste)
+
+O Design tem três áreas, escolhidas no topo: **Design gráfico**, **Ambientes (SketchUp, 3D)** e
+**CAD (DWG/DXF)**.
+
+### Design gráfico
+
+- **Texturas:** papel, papel amassado, kraft, papel aquarela, papelão, granulado de filme, ruído,
+  gradiente granulado, retícula, poeira e riscos, grunge e gesso. São **feitas no seu PC** em até
+  4000 px, sem emenda (repetem sem aparecer a junta), com cor, intensidade e tamanho dos detalhes.
+  Granulado, retícula, poeira e grunge saem em PNG com fundo transparente, para pôr por cima da
+  arte. "Outra variação" gera outra versão. Ficam em Downloads\Texturas\Design gráfico. Em
+  **Da internet** tem as texturas grátis do **Unblast** (o botão abre o site numa janela do app).
+- **Mockups:** escolha (ou arraste / cole) a sua arte e veja num **pôster na parede**, **quadro com
+  moldura**, **cartões de visita**, **tela de celular**, **capa de livro** ou **post no feed**, com a
+  cor de fundo que quiser. Salva em alta (3200 px) em Downloads\Mockups, sem Photoshop. Em
+  **Mockups prontos (PSD)** tem milhares de mockups grátis do **Mockups Design**, **Mockup Den**, **PSFiles**,
+  **Free Mockup Zone**, **GraphicBurger**, **Freebiesbug** e **Unblast** — escolha o site na lista
+  (caneca, camiseta, embalagem, sacola, outdoor…). O botão abre o site numa janela do app. O Unblast
+  não deixa outros apps mostrarem as fotos dele: lá aparece "Prévia só no site" (clique para ver).
+
+- **Fontes:** as mais de 1.800 fontes grátis do Google Fonts (pode usar até em trabalho
+  comercial) e as fontes do seu PC, com o seu próprio texto de exemplo, tamanho, estilo
+  (serifada, sem serifa, display, manuscrita, mono) e busca. **Instalar** instala só para o seu
+  usuário, sem pedir administrador; **Baixar .ttf** salva em Downloads\Fontes. Arrastar arquivos
+  .ttf/.otf para a janela também instala.
+- **Outros sites:** a mesma lista com fontes do **DaFont** (milhares de fontes de autores
+  independentes, com amostra do seu texto; a busca é feita no próprio site), do **Fontshare**
+  e do **Font Squirrel** (todas liberadas para trabalho comercial). Cada fonte mostra a licença:
+  verde = pode usar em trabalho comercial, laranja = grátis só para uso pessoal (o mais comum no
+  DaFont). O botão "Só as liberadas para trabalho comercial" esconde as outras.
+- **Achar a fonte:** escolha, arraste ou cole (Ctrl+V) um print, marque uma linha do texto,
+  digite o que está escrito e o app compara com as fontes do PC e as 300 mais usadas do Google
+  Fonts (baixadas só da primeira vez, ~25 MB). Mostra as 12 mais parecidas, com prévia e botão
+  de instalar.
+- **Cores:** círculo cromático com as harmonias (complementar, análoga, tríade, complementar
+  dividida, quadrado, monocromática), brilho, conta-gotas (pega cor de qualquer lugar da tela),
+  códigos HEX/RGB/HSL e "copiar como CSS". Em **Analisar minhas cores** você junta as cores do
+  projeto (digitando, com o conta-gotas ou tirando de uma imagem): elas aparecem no círculo, o
+  app diz que harmonia formam (com nota) e lista as **melhores combinações**, juntando harmonia e
+  contraste de leitura (ótimo para texto, bom, só títulos, não use). Paletas podem ser salvas.
+
+- **Ícones:** mais de 200 mil ícones grátis de coleções abertas (Material, Phosphor, Tabler…),
+  pelo Iconify. Busque em português, escolha a cor e clique para salvar em **PNG** (fundo
+  transparente, 128 a 2048 px) ou **SVG**. Ficam em Downloads\Ícones. Cada ícone mostra a licença;
+  as que não deixam uso comercial ficam de fora.
+- **Fotos grátis:** fotos liberadas até para uso comercial, do **Openverse** (e do **Wikimedia
+  Commons**, se o Openverse estiver ocupado). Ficam em Downloads\Fotos grátis. Quando a licença pede
+  crédito ao autor, o app salva junto um .txt com o crédito pronto para copiar.
+
+### Marca, cores, fontes, gráfica e redes
+
+- **Kit da marca:** solte o logo (PNG, JPG, PDF ou SVG) e saem as versões colorida, preta e branca em PNG,
+  SVG e PDF, ícones (1024, 512, apple-touch), favicon.ico e foto de perfil, numa pasta e num .zip.
+- **Manual de marca:** PDF de 6 páginas: capa, área de proteção, versões, cores (HEX, RGB e CMYK),
+  tipografia e usos errados.
+- **Vetorizar:** a imagem vira SVG (e PDF, se quiser), com 1 a 8 cores.
+- **Conferir para a gráfica:** lê o PDF ou a imagem e diz o que está certo e o que pode dar problema
+  (tamanho, sangria, resolução, RGB, fontes não incorporadas, texto perto do corte). Pode gerar um PDF em
+  CMYK com sangria.
+- **RGB → CMYK:** usa o perfil de cor do Windows quando existe; avisa as cores que vão perder o brilho.
+- **Contraste entre cores:** mostra se o texto fica legível (AA/AAA) e sugere cores próximas que passam.
+- **Combinar fontes:** pares de fontes do Google Fonts que funcionam juntos, com prévia e botão para baixar.
+- **Fundos e granulado:** malha de cor, degradê, pontos, linhas e xadrez, com granulado, em vários tamanhos.
+- **Tamanhos para redes:** uma arte vira feed, stories, capa e miniatura de cada rede de uma vez.
+
+### Projeto e cliente, cálculos
+
+- **Painel conceitual:** fotos de referência num painel com título, palavras-chave e paleta (PNG e PDF).
+- **Pintar parede na foto:** clique na parede e escolha a cor; mantém luz, sombra e textura. Salva o
+  antes e depois, se quiser.
+- **Cálculo luminotécnico:** método dos lúmens. Mostra na hora quantas luminárias e a planta com a
+  distribuição; o botão gera o memorial de cálculo em PDF.
+- **Medidas de referência:** alturas e distâncias de cozinha, banheiro, quarto, sala e circulação, e a
+  conta da escada pela fórmula de Blondel.
+- **Caderno de especificações:** uma tabela (cômodo, item, material, marca, quantidade, observação) que
+  fica guardada no PC e vira PDF e Word.
+- **Apresentar ao cliente:** renders e fotos viram uma apresentação em PDF com capa e encerramento.
+- Para tinta, piso e área, use as **Calculadoras**, que já existiam.
+
+### Ambientes (SketchUp, 3D)
+
+- **Texturas realistas:** madeira, pedra, mármore, tijolo, concreto, piso, tecido, metal e muito
+  mais, do **Poly Haven** e do **ambientCG**, em até 8K (algumas em 16K). São de domínio público
+  (CC0): pode usar até em trabalho comercial, sem dar crédito. Escolha a qualidade (1K a 16K) e
+  clique em **Baixar** (vai para Downloads\Texturas). Ligue **Todos os mapas** para relevo e
+  brilho no render (V-Ray, Enscape, Lumion, Blender). A busca entende português.
+- **Cores e acabamentos:** escolha uma das 32 cores prontas (ou qualquer outra) e o acabamento:
+  tinta fosca, acetinada, grafiato, textura de massa, cimento queimado, linho, veludo, couro,
+  azulejo 20×20, azulejo metrô, tijolinho pintado ou ripado. A prévia mostra a imagem repetida
+  3×3 para você ver que não tem emenda. Salva em Downloads\Texturas\SketchUp com o tamanho real
+  no nome (ex.: "Terracota - Tijolinho pintado (92 cm).jpg").
+- **Material .skm:** cada cor/acabamento e cada textura realista baixada também sai como **.skm**,
+  o arquivo de **material do SketchUp** (dentro dele vão a imagem, o nome e o tamanho real).
+  Arraste o .skm para dentro do SketchUp e pinte; ou, na bandeja Materiais, use "Abrir ou criar
+  uma coleção" e escolha a pasta Downloads\Texturas\SketchUp para ver todos de uma vez. A imagem
+  .jpg fica junto para Lumion, V-Ray, Enscape e outros. (Texturas do ambientCG que não informam o
+  tamanho real vêm com 100 cm; dá para ajustar no SketchUp.)
+- **Pisos:** régua corrida, espinha de peixe, chevron, porcelanato, pastilha e hexagonal, em
+  madeira, mármore, cimento, terracota ou cor lisa. Você põe o tamanho real da peça, o rejunte e a
+  cor dele; sai sem emenda, como imagem e como **.skm** já na medida certa (Downloads\Texturas\
+  SketchUp\Pisos).
+- **Foto → material:** escolha (ou arraste) a foto de um material de verdade. O app tira a sombra,
+  deixa sem emenda e cria os mapas de relevo e brilho, além do .skm (Downloads\Texturas\SketchUp\
+  Minhas fotos).
+- **Céus (HDRI):** mais de mil céus e ambientes do Poly Haven (grátis, CC0) para iluminar o render,
+  e de brinde 3 fotos de fundo para pôr atrás das janelas (Downloads\Texturas\Céus (HDRI)).
+- **Calculadoras:** caixas de piso, rejunte e argamassa; litros e latas de tinta; rolos de papel de
+  parede; barras de rodapé. São estimativas: confira com o fabricante.
+- **Prancha:** junte imagens e cores do projeto num painel para o cliente, em PNG ou PDF (A4/A3,
+  fundo claro ou escuro) em Downloads\Pranchas.
+- **Melhorar render:** luz, contraste, cor, temperatura, nitidez, vinheta, granulado e brilho nas
+  luzes, com estilos prontos e botão Comparar. Salva ao lado do original com "(ajustado)" no nome.
+
+### CAD (DWG/DXF)
+
+- **Blocos grátis:** 71 blocos em planta: portas (de abrir, dupla, de correr, pivotante),
+  janelas, camas, berço, guarda-roupa, cômoda, sofás, poltrona, puff, rack, estante, tapete, mesas
+  com cadeiras, vaso (também acessível), bidê, mictório, bancada, box, banheira, fogão, cooktop,
+  geladeira, pia, ilha, máquina de lavar, tanque, mesas e cadeira de escritório, carro, moto,
+  bicicleta, piscina, churrasqueira, árvores, palmeira, pessoas, cadeira de rodas com giro de 150 cm,
+  escadas (reta e em L), rampa, pilares, elevador, ar-condicionado e seta do norte.
+- **Medidas do seu jeito:** marque os blocos e, em **Medidas dos marcados (cm)**, digite a largura,
+  a profundidade (ou o diâmetro, o número de degraus…) que quiser. A prévia muda na hora e o nome do
+  arquivo leva a medida (ex.: "Guarda-roupa 240×60 cm.dwg"). ↺ volta ao padrão. Escolha a unidade
+  do desenho (cm, m ou mm) e salve um arquivo por bloco ou **todos numa biblioteca**. Ficam em
+  Downloads\Blocos CAD. Também tem atalhos para sites com milhares de blocos grátis.
+- **Imagem → DWG/DXF:** transforma um logo (**Formas cheias**) ou um desenho/planta escaneada
+  (**Desenho a traço**) em linhas de CAD, no tamanho real que você digitar. Mostra a prévia das
+  linhas e salva ao lado da imagem.
+- **Tudo em DWG:** com o **conversor DWG** instalado, tudo sai em **DWG** (AutoCAD). Se ele faltar,
+  clique em **Instalar conversor DWG**: o app baixa o ODA File Converter (grátis, da Open Design
+  Alliance, 34 MB) e abre a instalação; o Windows pede permissão. Sem ele, sai em DXF.
+- **Converter DXF ↔ DWG:** jogue arquivos .dxf (ou .dwg) em **Converter arquivos** e escolha DWG
+  (ou DXF).
+
+## Botão direito do Explorador (sem abrir o app)
+
+O menu já vem **ligado**. Clique com o botão direito num arquivo e pare em **Baixador**:
+abre uma lista do lado com tudo o que dá para fazer com aquele arquivo, por exemplo:
+
+- **PDF:** Visualizar, Converter para Word / JPG / PNG / texto, Comprimir, Girar 90°,
+  Numerar as páginas, Juntar os PDFs selecionados.
+- **Imagens e PSD:** Visualizar, Converter para PNG / JPG / WEBP / PDF…, Juntar em um PDF.
+- **Músicas e vídeos:** Converter para MP3, MP4, MKV, GIF…, Extrair o áudio.
+- **Documentos do Office:** Converter para PDF e outros.
+
+O app **não abre**: aparece só uma janelinha no canto da tela com o andamento (dá para
+cancelar) e, no final, o botão **Mostrar na pasta**. Funciona com vários arquivos
+selecionados de uma vez.
+
+**Windows 11:** o Windows esconde menus de programas em **Mostrar mais opções**. Para o
+Baixador aparecer direto, no app abra **Botão direito** e ligue **Mostrar o menu completo direto**
+(é o menu clássico, igual ao do Windows 10; afeta todos os programas e dá para desligar).
+Depois clique em **Reiniciar o Explorador**.
+
+Fica só no seu usuário e não precisa de administrador. Para tirar, use **Desligar**.
+
+## Visualizar (PSD, SVG, PDF e afins)
+
+Um visualizador leve, **só para ver** (não edita). Abra pelo botão direito → **Baixador →
+Visualizar** ou por **Abrir com → Visualizador do Baixador**.
+
+- **Formatos:** PSD, SVG, AI, PDF, EPUB, MOBI, XPS, CBZ, HEIC, TIFF, TGA, WEBP, AVIF, PNG,
+  JPG, GIF, ICO, textos (TXT, MD, JSON, CSV, código) e, com Office ou LibreOffice
+  instalado, DOCX, XLSX, PPTX.
+- **← →** passa para o arquivo anterior/seguinte da mesma pasta. **+ / −** ou **Ctrl+roda
+  do mouse** dão zoom; **0** ajusta à janela; **Esc** fecha.
+- **PSD:** mostra a imagem final do arquivo. Se aparecer em branco, salve o PSD no Photoshop
+  com **"Maximizar compatibilidade"** ligado.
+
+## Playlists grandes do Spotify, sem chaves
+
+Sem as chaves, o Spotify mostra no máximo 100 músicas de uma playlist (o app avisa quando a
+playlist pode ter mais). Para playlists maiores:
+
+1. **Copiar as músicas (recomendado):**
+   - No **app do Spotify para computador**, abra a playlist.
+   - Clique numa música, aperte **Ctrl+A** e depois **Ctrl+C**.
+   - Cole no Baixador.
+
+   Funciona com qualquer tamanho, inclusive com as playlists do próprio Spotify (Daily Mix,
+   Top Hits…).
+2. **Importar CSV:** exporte a playlist no site exportify.app e use **Importar lista**.
+3. **Chaves da API (opcional):** no botão **Spotify** do app há o passo a passo. Configurando
+   uma vez, colar o link já traz a lista **completa**, de qualquer tamanho.
+
+## Instalar sem o .bat (instalador pronto)
+
+Em **Releases** (lado direito da página do projeto no GitHub), baixe o **Instalar Baixador.exe**
+da versão mais nova e dê dois cliques. Ele instala só para o seu usuário (não pede
+administrador), cria os atalhos, liga o menu do botão direito e aparece em "Adicionar ou
+remover programas". Cada mudança no código gera um instalador novo sozinho (GitHub Actions).
+Depois de instalado, o app procura versões novas sozinho ao abrir: quando tiver, aparece
+**● Atualizar** no canto de baixo da barra lateral. Clique, depois em **Atualizar agora**: ele
+baixa direto a versão **mais nova** (pula as do meio; só a barra de progresso aparece), fecha,
+instala sem mostrar janelas e abre de novo sozinho quando termina
+(configurações e histórico continuam). A partir da versão 0.27 isso é invisível; na passagem da
+0.26 para a 0.27 a janela do instalador ainda pode aparecer uma vez.
+Como o instalador não tem assinatura digital paga, o Windows pode mostrar "O Windows protegeu o
+seu PC": clique em **Mais informações → Executar assim mesmo**.
+
+## Instalar (Windows): 2 cliques
+
+1. Extraia **todo** o zip numa pasta. A pasta `ui` precisa ficar junto.
+   Se você tinha a versão anterior, pode extrair por cima: o ffmpeg e o Deno já baixados são
+   aproveitados.
+2. Dê **dois cliques em `GERAR_EXE.bat`**. Ele instala o que falta e baixa o ffmpeg e o
+   Deno.
+3. No final, o Baixador fica instalado em `%LOCALAPPDATA%\Programs\Baixador`, com atalho na
+   **Área de Trabalho** e no **Menu Iniciar**, e o botão direito já configurado.
+
+Agora o programa é uma **pasta** (com o `Baixador.exe` e a pasta `_internal`), não um
+arquivo único: assim ele abre bem mais rápido, o que faz diferença no botão direito. Não
+separe o `Baixador.exe` da pasta `_internal`.
+
+A janela do app usa o **Microsoft Edge WebView2**, que já vem no Windows 11 e na maioria dos
+Windows 10. Se o app não abrir, instale o "WebView2 Runtime" no site da Microsoft.
+
+O SmartScreen pode avisar "aplicativo não reconhecido". Clique em
+**Mais informações → Executar assim mesmo**.
+
+## Recursos em teste
+
+Em **Configurações**, no fim da página, abra **Recursos em teste**. São coisas novas que ainda estão
+sendo testadas e podem mudar:
+
+- **Seu nome** na saudação do Início ("Bom dia, Ana!"). Fica só neste PC.
+- **Fundo do Início:** o céu que muda com a hora, um céu fixo (manhã, pôr do sol, noite) ou liso.
+- **O que aparece no Início:** desligue os blocos que você não usa (céu, link, categorias, favoritas,
+  mais usadas, recentes e celular).
+- **Separar por tipo:** vídeos vão para a subpasta "Vídeos" e músicas para "Músicas".
+- **Som ao terminar:** um som curto quando um download ou uma ferramenta termina.
+- **Temas novos** (em Tema): Papel, Meia-noite e Café, e o **automático**, que segue o Windows ou
+  fica claro de dia e escuro à noite.
+
+## Acessibilidade
+
+- Temas **Escuro**, **Claro**, **Alto contraste** (e, em teste, Papel, Meia-noite, Café e automático), e texto ajustável (**A− / A+**).
+- Tudo funciona pelo teclado. O item em foco ganha uma borda destacada.
+  - **Ctrl+Enter** baixa / executa / converte, **Esc** cancela e **F1** abre a ajuda.
+  - **Ctrl+1 … 9** vai para cada seção (Ctrl+1 é o Início); **↑ ↓** anda pela barra lateral.
+  - **Alt + ←** volta para a tela anterior.
+- Funciona com leitores de tela (Narrador, NVDA): os campos têm nome e o andamento é
+  anunciado.
+- Respeita a opção do Windows de reduzir animações.
+
+## Se parar de funcionar
+
+O YouTube muda com frequência. Rode o `GERAR_EXE.bat` de novo para atualizar.
+
+## Se não abrir
+
+Se o Baixador não abrir, aparece uma janela com o motivo, e os detalhes ficam em
+`%APPDATA%\Baixador\erro.txt`. Mande esse arquivo (ou um print) para quem te ajuda.
+
+## Fonte
+
+A tela usa a fonte **Source Serif 4**, da Adobe, sob a licença SIL Open Font License 1.1
+(arquivo `ui/fontes/LICENCA-SourceSerif4.md`).
+
+## Aviso
+
+Use apenas para conteúdo que você tem direito de baixar. Baixar conteúdo protegido sem
+permissão pode violar os termos dos serviços e direitos autorais.
+
+
+## Baixador do X no celular (pasta docs)
+
+Uma página que instala no Android como app e baixa vídeos e GIFs de posts do X. Ela fica na
+pasta `docs` e é publicada de graça pelo GitHub Pages: no repositório, vá em Settings → Pages,
+em Source escolha "Deploy from a branch", branch `main`, pasta `/docs`, e salve. Em um ou dois
+minutos ela fica em `https://SEU_USUARIO.github.io/baixador/`.
+
+No celular, abra esse endereço no Chrome e toque em "Instalar na tela inicial" (ou nos três
+pontinhos → Instalar app). Depois disso o Baixador aparece no "Compartilhar via…" do app do X.
+"Compartilhar" manda o vídeo direto para o WhatsApp ou outro app.
+
+A página lê o post pelo FxTwitter (ou vxTwitter, se o primeiro falhar) e baixa o .mp4 do
+próprio servidor de vídeos do X. Nada passa por servidor seu.

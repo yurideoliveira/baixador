@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baixador do X</title>
+<meta name="theme-color" content="#0f0f0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+  :root {
+    --fundo: #0f0f0f; --fundo2: #1a1a19; --texto: #f0efeb; --suave: #a19f99;
+    --linha: #2c2c2a; --forte: #f0efeb; --inv: #0f0f0f; --erro: #ff6b5e; --ok: #4cc26a;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --fundo: #fbfaf7; --fundo2: #f0efea; --texto: #151515; --suave: #57554f;
+            --linha: #dddbd4; --forte: #151515; --inv: #fbfaf7; --erro: #c62f22; --ok: #2e7d32; }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fundo); color: var(--texto);
+    font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 34rem; margin: 0 auto; padding: max(1.2rem, env(safe-area-inset-top)) 1rem 3rem; }
+  h1 { font-size: 1.5rem; margin: .4rem 0 .2rem; letter-spacing: -.01em; }
+  .sub { color: var(--suave); margin: 0 0 1.2rem; font-size: .95rem; }
+  .linha { display: flex; gap: .5rem; }
+  input { flex: 1; min-width: 0; font: inherit; color: var(--texto); background: var(--fundo2);
+    border: 1px solid var(--linha); border-radius: .8rem; padding: .85rem .9rem; outline: none; }
+  input:focus { border-color: var(--forte); }
+  button, a.botao { font: inherit; font-weight: 600; border: 1px solid var(--linha); background: var(--fundo2);
+    color: var(--texto); border-radius: .8rem; padding: .8rem 1rem; cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: .4rem; -webkit-tap-highlight-color: transparent; }
+  button.principal { background: var(--forte); color: var(--inv); border-color: var(--forte); }
+  button:disabled { opacity: .5; cursor: default; }
+  button:active:not(:disabled) { transform: scale(.98); }
+  #ir { width: 100%; margin-top: .6rem; padding: .95rem; }
+  #status { margin: 1rem 0 0; min-height: 1.4em; color: var(--suave); font-size: .95rem; }
+  #status.erro { color: var(--erro); }
+  #status.ok { color: var(--ok); }
+  .post { margin-top: 1rem; border: 1px solid var(--linha); border-radius: 1rem; padding: 1rem; background: var(--fundo2); }
+  .autor { font-weight: 700; }
+  .texto { margin: .3rem 0 .8rem; white-space: pre-wrap; word-break: break-word; color: var(--suave); font-size: .95rem; }
+  .video { border-top: 1px solid var(--linha); padding-top: .9rem; margin-top: .9rem; }
+  .video:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  .video img { width: 100%; border-radius: .7rem; display: block; background: #000; max-height: 22rem; object-fit: contain; }
+  .tag { display: inline-block; font-size: .78rem; color: var(--suave); border: 1px solid var(--linha);
+    border-radius: 999px; padding: .1rem .55rem; margin: .55rem 0 .5rem; }
+  .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .barra { height: .35rem; border-radius: 999px; background: var(--linha); overflow: hidden; margin-top: .6rem; display: none; }
+  .barra > i { display: block; height: 100%; width: 0; background: var(--forte); transition: width .15s; }
+  .dica { margin-top: 2rem; color: var(--suave); font-size: .88rem; border-top: 1px solid var(--linha); padding-top: 1rem; }
+  .dica p { margin: .4rem 0; }
+  #instalar { display: none; width: 100%; margin-top: .6rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Baixador do X</h1>
+  <p class="sub">Cole o link de um post com vídeo ou GIF, ou compartilhe o post direto do app do X.</p>
+
+  <div class="linha">
+    <input id="link" type="url" inputmode="url" placeholder="https://x.com/…/status/…" autocomplete="off" spellcheck="false">
+    <button id="colar" type="button">Colar</button>
+  </div>
+  <button id="ir" class="principal" type="button">Buscar vídeo</button>
+  <button id="instalar" type="button">Instalar na tela inicial</button>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="resultado"></div>
+
+  <div class="dica">
+    <p>Dica: depois de instalar, no app do X toque em compartilhar no post, depois em "Compartilhar via…" e escolha Baixador. O vídeo já aparece aqui.</p>
+    <p>"Compartilhar" manda o vídeo direto pro WhatsApp, por exemplo pra virar figurinha.</p>
+  </div>
+</main>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const RE = /https?:\/\/(?:www\.|mobile\.|m\.)?(?:x|twitter|fxtwitter|vxtwitter|fixupx|fixvx|twittpr|nitter)\.(?:com|net)\/(?:i\/web\/|([A-Za-z0-9_]{1,30})\/)?status(?:es)?\/(\d{5,25})(?:\/(?:video|photo)\/(\d))?/i;
+
+function status(msg, tipo) {
+  const s = $("#status");
+  s.textContent = msg || "";
+  s.className = tipo || "";
+}
+
+function partes(texto) {
+  const m = RE.exec(texto || "");
+  if (!m) return null;
+  return { user: m[1] || "i", id: m[2], n: m[3] ? parseInt(m[3], 10) : null };
+}
+
+async function json(url) {
+  const r = await fetch(url, { headers: { Accept: "application/json" } });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+async function lerFx(p) {
+  const d = await json(`https://api.fxtwitter.com/${p.user}/status/${p.id}`);
+  const tw = d.tweet || {};
+  const vids = ((tw.media || {}).videos || []).filter((v) => v.url).map((v) => ({
+    url: v.url, mini: v.thumbnail_url || "", tipo: v.type || "video", duracao: v.duration || 0 }));
+  return { texto: tw.text || "", autor: (tw.author || {}).screen_name || p.user, nome: (tw.author || {}).name || "", videos: vids };
+}
+
+async function lerVx(p) {
+  const d = await json(`https://api.vxtwitter.com/${p.user}/status/${p.id}`);
+  const vids = (d.media_extended || []).filter((m) => (m.type === "video" || m.type === "gif") && m.url).map((m) => ({
+    url: m.url, mini: m.thumbnail_url || "", tipo: m.type, duracao: (m.duration_millis || 0) / 1000 }));
+  return { texto: d.text || "", autor: d.user_screen_name || p.user, nome: d.user_name || "", videos: vids };
+}
+
+async function lerPost(p) {
+  let info = null, falhas = [];
+  for (const [nome, fn] of [["FxTwitter", lerFx], ["vxTwitter", lerVx]]) {
+    try {
+      info = await fn(p);
+      if (info.videos.length) break;
+    } catch (e) { falhas.push(nome + ": " + e.message); }
+  }
+  if (!info) throw new Error("Não consegui ler o post (" + falhas.join("; ") + ").");
+  if (!info.videos.length) throw new Error("Este post não tem vídeo nem GIF (só texto ou foto).");
+  if (p.n && p.n >= 1 && p.n <= info.videos.length) info.videos = [info.videos[p.n - 1]];
+  info.id = p.id;
+  return info;
+}
+
+function nomeArquivo(info, i) {
+  let t = (info.texto || "").replace(/https?:\/\/\S+/g, "").replace(/\s+/g, " ").trim().slice(0, 60).trim() || "video";
+  t = t.replace(/[\\/:*?"<>|#%]/g, "");
+  const extra = info.videos.length > 1 ? ` (${i + 1})` : "";
+  return `@${info.autor} - ${t}${extra} [${info.id}].mp4`;
+}
+
+// baixa o .mp4 inteiro com barra de progresso; devolve um File
+async function pegarArquivo(v, nome, barra) {
+  const r = await fetch(v.url);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const total = +r.headers.get("Content-Length") || 0;
+  barra.style.display = "block";
+  const fim = barra.firstElementChild;
+  if (!r.body || !total) {
+    fim.style.width = "60%";
+    const b = await r.blob();
+    fim.style.width = "100%";
+    return new File([b], nome, { type: "video/mp4" });
+  }
+  const leitor = r.body.getReader();
+  const pedacos = [];
+  let feito = 0;
+  for (;;) {
+    const { done, value } = await leitor.read();
+    if (done) break;
+    pedacos.push(value);
+    feito += value.length;
+    fim.style.width = Math.min(100, (feito / total) * 100).toFixed(1) + "%";
+  }
+  return new File(pedacos, nome, { type: "video/mp4" });
+}
+
+function salvar(arquivo) {
+  const url = URL.createObjectURL(arquivo);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = arquivo.name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+function botao(texto, principal) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = texto;
+  if (principal) b.className = "principal";
+  return b;
+}
+
+function mostrar(info) {
+  const box = document.createElement("div");
+  box.className = "post";
+  const autor = document.createElement("div");
+  autor.className = "autor";
+  autor.textContent = (info.nome ? info.nome + " " : "") + "@" + info.autor;
+  const texto = document.createElement("div");
+  texto.className = "texto";
+  texto.textContent = (info.texto || "").replace(/https?:\/\/t\.co\/\S+/g, "").trim();
+  box.append(autor, texto);
+
+  info.videos.forEach((v, i) => {
+    const nome = nomeArquivo(info, i);
+    const bloco = document.createElement("div");
+    bloco.className = "video";
+    if (v.mini) {
+      const img = document.createElement("img");
+      img.src = v.mini;
+      img.alt = "Prévia do vídeo";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      bloco.append(img);
+    }
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = (v.tipo === "gif" ? "GIF" : "Vídeo") + (v.duracao ? " · " + Math.round(v.duracao) + "s" : "");
+    const acoes = document.createElement("div");
+    acoes.className = "acoes";
+    const bBaixar = botao("Baixar", true);
+    const bComp = botao("Compartilhar");
+    acoes.append(bBaixar, bComp);
+    const barra = document.createElement("div");
+    barra.className = "barra";
+    barra.append(document.createElement("i"));
+    bloco.append(tag, acoes, barra);
+    box.append(bloco);
+
+    let arquivo = null;
+    async function garantir() {
+      if (arquivo) return arquivo;
+      arquivo = await pegarArquivo(v, nome, barra);
+      return arquivo;
+    }
+    function semCors(e) {
+      // o servidor do vídeo não deixou a página ler o arquivo: abre o vídeo direto
+      status("Não deu pra baixar por aqui (" + e.message + "). Abri o vídeo: toque nos três pontinhos e em Baixar.", "erro");
+      window.open(v.url, "_blank", "noopener");
+    }
+
+    bBaixar.addEventListener("click", async () => {
+      bBaixar.disabled = bComp.disabled = true;
+      status("Baixando…");
+      try {
+        salvar(await garantir());
+        status("Pronto. O vídeo foi para a pasta Downloads.", "ok");
+      } catch (e) { semCors(e); }
+      bBaixar.disabled = bComp.disabled = false;
+    });
+
+    bComp.addEventListener("click", async () => {
+      bBaixar.disabled = bComp.disabled = true;
+      status("Preparando…");
+      try {
+        const f = await garantir();
+        if (navigator.canShare && navigator.canShare({ files: [f] })) {
+          await navigator.share({ files: [f] });
+          status("");
+        } else if (navigator.share) {
+          await navigator.share({ url: v.url });
+          status("");
+        } else {
+          salvar(f);
+          status("Este navegador não compartilha arquivos. O vídeo foi baixado.", "ok");
+        }
+      } catch (e) {
+        if (e.name === "AbortError") status("");
+        else semCors(e);
+      }
+      bBaixar.disabled = bComp.disabled = false;
+    });
+  });
+
+  $("#resultado").replaceChildren(box);
+}
+
+async function buscar() {
+  const texto = $("#link").value.trim();
+  const p = partes(texto);
+  $("#resultado").replaceChildren();
+  if (!p) { status("Isso não parece um link de post do X. Ele tem que ter /status/ e um número.", "erro"); return; }
+  $("#ir").disabled = true;
+  status("Lendo o post…");
+  try {
+    const info = await lerPost(p);
+    status(info.videos.length > 1 ? `${info.videos.length} vídeos neste post.` : "");
+    mostrar(info);
+  } catch (e) {
+    status(e.message, "erro");
+  }
+  $("#ir").disabled = false;
+}
+
+$("#ir").addEventListener("click", buscar);
+$("#link").addEventListener("keydown", (e) => { if (e.key === "Enter") buscar(); });
+$("#colar").addEventListener("click", async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    $("#link").value = t.trim();
+    if (partes(t)) buscar();
+  } catch {
+    $("#link").focus();
+    status("Segure na caixa e escolha Colar.");
+  }
+});
+
+// veio do botão compartilhar do app do X (?text=… ou ?url=…)
+(function () {
+  const q = new URLSearchParams(location.search);
+  const veio = [q.get("url"), q.get("text"), q.get("title")].filter(Boolean).join(" ");
+  const p = partes(veio);
+  if (p) {
+    $("#link").value = `https://x.com/${p.user}/status/${p.id}` + (p.n ? `/video/${p.n}` : "");
+    history.replaceState(null, "", location.pathname);
+    buscar();
+  }
+})();
+
+// instalação
+let pedido = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  pedido = e;
+  $("#instalar").style.display = "flex";
+});
+$("#instalar").addEventListener("click", async () => {
+  if (!pedido) return;
+  pedido.prompt();
+  await pedido.userChoice;
+  pedido = null;
+  $("#instalar").style.display = "none";
+});
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
