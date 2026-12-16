@@ -1,6 +1,6 @@
 // Guarda só a própria página (abre rápido e o Android aceita instalar).
 // Os vídeos e a API do FxTwitter/vxTwitter sempre vêm da internet.
-const CACHE = "baixador-x-v1";
+const CACHE = "baixador-x-v2";
 const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icone-192.png", "./icone-512.png"];
 
 self.addEventListener("install", (e) => {

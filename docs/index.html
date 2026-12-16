@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Baixador do X</title>
 <meta name="theme-color" content="#0f0f0f">
+<!-- o servidor de vídeos do X recusa (403) pedidos que dizem vir de outro site -->
+<meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-192.png">
@@ -136,7 +138,7 @@ function nomeArquivo(info, i) {
 
 // baixa o .mp4 inteiro com barra de progresso; devolve um File
 async function pegarArquivo(v, nome, barra) {
-  const r = await fetch(v.url);
+  const r = await fetch(v.url, { referrerPolicy: "no-referrer", credentials: "omit" });
   if (!r.ok) throw new Error("HTTP " + r.status);
   const total = +r.headers.get("Content-Length") || 0;
   barra.style.display = "block";
@@ -225,7 +227,7 @@ function mostrar(info) {
     function semCors(e) {
       // o servidor do vídeo não deixou a página ler o arquivo: abre o vídeo direto
       status("Não deu pra baixar por aqui (" + e.message + "). Abri o vídeo: toque nos três pontinhos e em Baixar.", "erro");
-      window.open(v.url, "_blank", "noopener");
+      window.open(v.url, "_blank", "noopener,noreferrer");
     }
 
     bBaixar.addEventListener("click", async () => {
